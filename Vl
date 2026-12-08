@@ -1,0 +1,370 @@
+local _0x01=game:GetService("\x50\x6c\x61\x79\x65\x72\x73")
+local _0x02=game:GetService("\x54\x77\x65\x65\x6e\x53\x65\x72\x76\x69\x63\x65")
+local _0x03=game:GetService("\x55\x73\x65\x72\x49\x6e\x70\x75\x74\x53\x65\x72\x76\x69\x63\x65")
+
+local _0x04=_0x01.LocalPlayer
+local _0x05=_0x04:WaitForChild("\x50\x6c\x61\x79\x65\x72\x47\x75\x69")
+
+if _0x05:FindFirstChild("\x56\x65\x6c\x6f\x63\x69\x74\x79\x41\x49\x5f\x4f\x62\x66\x5f\x47\x55\x49") then
+	_0x05:FindFirstChild("\x56\x65\x6c\x6f\x63\x69\x74\x79\x41\x49\x5f\x4f\x62\x66\x5f\x47\x55\x49"):Destroy()
+end
+
+local _0x06="\x76\x65\x6c\x6f\x63\x69\x74\x79\x69\x73\x62\x65\x73\x74"
+
+local _0x07=false
+local _0x08=false
+local _0x09=false
+local _0x10=false
+local _0x11=false
+local _0x12="\x46\x61\x73\x74"
+local _0x13=0
+
+local _0x14=720
+local _0x15=440
+local _0x16=70
+
+local function _0x17(_0x18)
+	local _0x19=_0x18:lower():gsub("%s+","")
+	local _0x20,_0x21=_0x19:match("^(%-?%d+%.?%d*)%%%%\x6f\x66(%-?%d+%.?%d*)$")
+	if _0x20 and _0x21 then
+		local _0x22=(tonumber(_0x20)/100)*tonumber(_0x21)
+		return string.format("%s%% \x6f\x66 %s = %s",_0x20,_0x21,tostring(_0x22))
+	end
+	local _0x23=_0x19:match("^\x73\x71\x72\x74%((%-?%d+%.?%d*)%)$") or _0x19:match("^\x73\x71\x72\x74(%-?%d+%.?%d*)$")
+	if _0x23 then
+		local _0x24=tonumber(_0x23)
+		if _0x24 and _0x24>=0 then
+			return string.format("\x73\x71\x72\x74(%s) = %s",tostring(_0x24),tostring(math.sqrt(_0x24)))
+		end
+	end
+	local _0x25,_0x26,_0x27,_0x28=_0x19:match("^(%-?%d*%.?%d*)\x78([+-])(%d+%.?%d*)=(%-?%d+%.?%d*)$")
+	if _0x25 and _0x28 then
+		local _0x29=(_0x25=="" or _0x25=="+") and 1 or (_0x25=="-" and -1 or tonumber(_0x25))
+		local _0x30=tonumber(_0x27)*(_0x26=="-" and -1 or 1)
+		local _0x31=tonumber(_0x28)
+		if _0x29 and _0x30 and _0x31 and _0x29~=0 then
+			return string.format("\x53\x6f\x6c\x76\x69\x6e\x67 %s: \x78 = %s",_0x18,tostring((_0x31-_0x30)/_0x29))
+		end
+	end
+	local _0x32=_0x18:lower():gsub("\x78","*"):gsub("%^","^")
+	if _0x32:match("^[%d%+%-%*/%^%.%(%)%s]+$") and _0x32:match("%d") then
+		local _0x33=loadstring("\x72\x65\x74\x75\x72\x6e (".._0x32..")")
+		if _0x33 then
+			local _0x34,_0x35=pcall(_0x33)
+			if _0x34 and type(_0x35)=="\x6e\x75\x6d\x62\x65\x72" and _0x35==_0x35 and math.abs(_0x35)~=math.huge then
+				return string.format("%s = %s",_0x18,tostring(_0x35))
+			end
+		end
+	end
+	return nil
+end
+
+local function _0x36(_0x37,_0x38)
+	if _0x38=="\x50\x72\x65\x63\x69\x73\x69\x6f\x6e" then return "[\x50\x72\x65\x63\x69\x73\x69\x6f\x6e] ".._0x37 end
+	if _0x38=="\x43\x72\x65\x61\x74\x69\x76\x65" then return "[\x43\x72\x65\x61\x74\x69\x76\x65] ".._0x37 end
+	return _0x37
+end
+
+local function _0x39(_0x40,_0x41)
+	local _0x42=_0x40:match("^%s*(.-)%s*$")
+	if _0x42=="" then return _0x36("\x53\x65\x6e\x64 \x61\x6e\x79 \x71\x75\x65\x73\x74\x69\x6f\x6e, \x6d\x61\x74\x68 \x70\x72\x6f\x62\x6c\x65\x6d, \x6f\x72 \x70\x72\x6f\x6d\x70\x74.",_0x41) end
+	local _0x43=_0x42:lower()
+	local _0x44=_0x17(_0x42)
+	if _0x44 then return _0x36(_0x44,_0x41) end
+	if _0x43:find("\x72\x61\x72\x65\x73\x74 \x61\x70\x70\x6c\x65") or _0x43:find("\x72\x61\x72\x65 \x61\x70\x70\x6c\x65") then
+		return _0x36("\x42\x6c\x61\x63\x6b \x44\x69\x61\x6d\x6f\x6e\x64 \x41\x70\x70\x6c\x65 (\x48\x75\x61\x6e\x69\x75 \x76\x61\x72\x69\x61\x6e\x74 \x66\x72\x6f\x6d \x4e\x79\x69\x6e\x67\x63\x68\x69, \x54\x69\x62\x65\x74) \x69\x73 \x6f\x66\x74\x65\x6e \x63\x69\x74\x65\x64 \x61\x73 \x6f\x6e\x65 \x6f\x66 \x74\x68\x65 \x72\x61\x72\x65\x73\x74 \x61\x70\x70\x6c\x65\x73, \x61\x6c\x6f\x6e\x67 \x77\x69\x74\x68 \x48\x69\x64\x64\x65\x6e \x52\x6f\x73\x65, \x50\x69\x6e\x6b \x50\x65\x61\x72\x6c, \x61\x6e\x64 \x45\x73\x6f\x70\x75\x73 \x53\x70\x69\x74\x7a\x65\x6e\x62\x75\x72\x67.",_0x41)
+	end
+	if _0x43:find("\x6f\x77\x6e\x65\x72") or _0x43:find("\x6d\x61\x6b\x65\x72") or _0x43:find("\x64\x65\x76\x65\x6c\x6f\x70\x65\x72") or _0x43:find("\x73\x68\x6f\x7a\x61\x6b\x32\x39\x30\x32") or _0x43:find("\x73\x70\x69\x63\x79") then
+		return _0x36("\x4f\x77\x6e\x65\x72: \x53\x68\x6f\x7a\x61\x6b\x32\x39\x30\x32 | \x44\x65\x76\x65\x6c\x6f\x70\x65\x72:\x53\x70\x69\x63\x79.",_0x41)
+	end
+	return _0x36(string.format("\x4f\x6e '%s': \x62\x72\x65\x61\x6b \x69\x74 \x69\x6e\x74\x6f \x63\x6c\x65\x61\x72 \x73\x74\x65\x70\x73, \x6b\x65\x65\x70 \x74\x68\x65 \x6c\x6f\x67\x69\x63 \x63\x6c\x65\x61\x6e, \x61\x6e\x64 \x74\x65\x73\x74 \x69\x74 \x64\x69\x72\x65\x63\x74\x6c\x79.",_0x42),_0x41)
+end
+
+local function _0x45(_0x46,_0x47)
+	local _0x48=false
+	local _0x49=false
+	local _0x50=Vector2.zero
+	local _0x51=UDim2.new()
+	_0x46.InputBegan:Connect(function(_0x52)
+		if _0x52.UserInputType==Enum.UserInputType.MouseButton1 or _0x52.UserInputType==Enum.UserInputType.Touch then
+			_0x48=true; _0x49=false; _0x50=Vector2.new(_0x52.Position.X,_0x52.Position.Y); _0x51=_0x46.Position
+			_0x52.Changed:Connect(function() if _0x52.UserInputState==Enum.UserInputState.End then _0x48=false end end)
+		end
+	end)
+	_0x03.InputChanged:Connect(function(_0x53)
+		if _0x48 and (_0x53.UserInputType==Enum.UserInputType.MouseMovement or _0x53.UserInputType==Enum.UserInputType.Touch) then
+			local _0x54=Vector2.new(_0x53.Position.X,_0x53.Position.Y)-_0x50
+			if _0x54.Magnitude>5 then _0x49=true end
+			_0x02:Create(_0x46,TweenInfo.new(0.05,Enum.EasingStyle.Sine,Enum.EasingDirection.Out),{
+				Position=UDim2.new(_0x51.X.Scale,_0x51.X.Offset+_0x54.X,_0x51.Y.Scale,_0x51.Y.Offset+_0x54.Y)
+			}):Play()
+		end
+	end)
+	if _0x47 then _0x46.MouseButton1Click:Connect(function() if not _0x49 then _0x47() end end) end
+end
+
+local _0x55=Instance.new("\x53\x63\x72\x65\x65\x6e\x47\x75\x69")
+_0x55.Name="\x56\x65\x6c\x6f\x63\x69\x74\x79\x41\x49\x5f\x4f\x62\x66\x5f\x47\x55\x49"
+_0x55.ResetOnSpawn=false; _0x55.IgnoreGuiInset=true; _0x55.ZIndexBehavior=Enum.ZIndexBehavior.Sibling; _0x55.Parent=_0x05
+
+local _0x56=Instance.new("\x46\x72\x61\x6d\x65")
+_0x56.Size=UDim2.new(1,0,1,0); _0x56.BackgroundColor3=Color3.fromRGB(8,9,12); _0x56.BorderSizePixel=0; _0x56.ZIndex=100; _0x56.Parent=_0x55
+
+local _0x57=Instance.new("\x46\x72\x61\x6d\x65")
+_0x57.Size=UDim2.new(0,460,0,100); _0x57.Position=UDim2.new(0.5,-230,0.5,-50); _0x57.BackgroundTransparency=1; _0x57.ClipsDescendants=true; _0x57.Visible=false; _0x57.ZIndex=110; _0x57.Parent=_0x56
+
+local _0x58=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x58.Size=UDim2.new(0,72,1,0); _0x58.Position=UDim2.new(0.5,-36,0,0); _0x58.BackgroundTransparency=1; _0x58.Text="\x56"; _0x58.TextColor3=Color3.fromRGB(255,38,38); _0x58.TextTransparency=1; _0x58.Font=Enum.Font.GothamBlack; _0x58.TextSize=56; _0x58.ZIndex=112; _0x58.Parent=_0x57
+
+local _0x59=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x59.Size=UDim2.new(0,360,1,0); _0x59.Position=UDim2.new(1.1,0,0,0); _0x59.BackgroundTransparency=1; _0x59.Text="\x65\x20\x6c\x20\x6f\x20\x63\x20\x69\x20\x74\x20\x79"; _0x59.TextColor3=Color3.fromRGB(255,255,255); _0x59.TextTransparency=1; _0x59.Font=Enum.Font.GothamBlack; _0x59.TextSize=36; _0x59.TextXAlignment=Enum.TextXAlignment.Left; _0x59.ZIndex=111; _0x59.Parent=_0x57
+
+local function _0x60()
+	_0x57.Visible=true
+	_0x58.Position=UDim2.new(0.5,-36,0,0); _0x58.TextTransparency=1
+	_0x59.Position=UDim2.new(1.1,0,0,0); _0x59.TextTransparency=1
+	local _0x61=_0x02:Create(_0x58,TweenInfo.new(0.55,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{TextTransparency=0})
+	_0x61:Play(); _0x61.Completed:Wait()
+	task.wait(0.15)
+	local _0x62=_0x02:Create(_0x58,TweenInfo.new(0.55,Enum.EasingStyle.Quint,Enum.EasingDirection.InOut),{Position=UDim2.new(0,22,0,0)})
+	local _0x63=_0x02:Create(_0x59,TweenInfo.new(0.65,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,86,0,0),TextTransparency=0})
+	_0x62:Play(); _0x63:Play(); _0x63.Completed:Wait()
+	task.wait(0.75)
+	local _0x64=_0x02:Create(_0x58,TweenInfo.new(0.4,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{TextTransparency=1})
+	local _0x65=_0x02:Create(_0x59,TweenInfo.new(0.4,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{TextTransparency=1})
+	_0x64:Play(); _0x65:Play(); _0x65.Completed:Wait()
+	_0x57.Visible=false
+end
+
+local _0x66=Instance.new("\x46\x72\x61\x6d\x65")
+_0x66.Size=UDim2.new(1,0,1,0); _0x66.BackgroundColor3=Color3.fromRGB(9,10,13); _0x66.BorderSizePixel=0; _0x66.Visible=false; _0x66.ZIndex=102; _0x66.Parent=_0x56
+
+local _0x67=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x67.Size=UDim2.new(0.86,0,0,42); _0x67.Position=UDim2.new(0.07,0,0.24,0); _0x67.BackgroundTransparency=1; _0x67.Text="\x4f\x77\x6e\x65\x72: \x53\x68\x6f\x7a\x61\x6b\x32\x39\x30\x32"; _0x67.TextColor3=Color3.fromRGB(255,48,48); _0x67.Font=Enum.Font.GothamBlack; _0x67.TextSize=22; _0x67.ZIndex=103; _0x67.Parent=_0x66
+
+local _0x68=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x68.Size=UDim2.new(0.86,0,0,34); _0x68.Position=UDim2.new(0.07,0,0.30,0); _0x68.BackgroundTransparency=1; _0x68.Text="\x44\x65\x76\x65\x6c\x6f\x70\x65\x72:\x53\x70\x69\x63\x79"; _0x68.TextColor3=Color3.fromRGB(240,243,248); _0x68.Font=Enum.Font.GothamBold; _0x68.TextSize=18; _0x68.ZIndex=103; _0x68.Parent=_0x66
+
+local _0x69=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x69.Size=UDim2.new(0.86,0,0,74); _0x69.Position=UDim2.new(0.07,0,0.38,0); _0x69.BackgroundTransparency=1; _0x69.Text="\x74\x68\x65 \x72\x75\x6c\x65\x73 \x61\x72\x65 [ \x49 \x70\x72\x6f\x6d\x69\x73\x65 \x49 \x77\x69\x6c\x6c \x6e\x6f\x74 \x72\x65\x70\x6f\x72\x74 \x76\x65\x6c\x6f\x63\x69\x74\x79 \x61\x6e\x64 \x6e\x6f\x74 \x62\x6c\x61\x6d\x65 \x69\x74 \x66\x6f\x72 \x61\x6e\x79 \x6f\x66 \x6d\x79 \x62\x61\x6e\x73 \x69\x6e \x67\x61\x6d\x65 \x6f\x72 \x69\x6e \x52\x6f\x62\x6c\x6f\x78 ]"; _0x69.TextColor3=Color3.fromRGB(220,225,236); _0x69.Font=Enum.Font.GothamBold; _0x69.TextSize=15; _0x69.TextWrapped=true; _0x69.ZIndex=103; _0x69.Parent=_0x66
+
+local _0x70=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x70.Size=UDim2.new(0,230,0,48); _0x70.Position=UDim2.new(0.5,-115,0.56,0); _0x70.BackgroundColor3=Color3.fromRGB(45,48,58); _0x70.BorderSizePixel=0; _0x70.Text="\x57\x41\x49\x54 \x35\x73..."; _0x70.TextColor3=Color3.fromRGB(150,156,170); _0x70.Font=Enum.Font.GothamBlack; _0x70.TextSize=14; _0x70.AutoButtonColor=false; _0x70.ZIndex=103; _0x70.Parent=_0x66
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x70).CornerRadius=UDim.new(0,10)
+
+local _0x71=false
+local function _0x72()
+	_0x71=false
+	_0x70.BackgroundColor3=Color3.fromRGB(45,48,58); _0x70.TextColor3=Color3.fromRGB(150,156,170)
+	for _0x73=5,1,-1 do _0x70.Text="\x50\x52\x4f\x43\x45\x45\x44 ("..tostring(_0x73).."\x73)"; task.wait(1) end
+	_0x71=true; _0x70.Text="\x50\x52\x4f\x43\x45\x45\x44"; _0x70.BackgroundColor3=Color3.fromRGB(215,32,32); _0x70.TextColor3=Color3.fromRGB(255,255,255)
+end
+
+local _0x74=Instance.new("\x46\x72\x61\x6d\x65")
+_0x74.Size=UDim2.new(1,0,1,0); _0x74.BackgroundColor3=Color3.fromRGB(9,10,13); _0x74.BorderSizePixel=0; _0x74.Visible=false; _0x74.ZIndex=102; _0x74.Parent=_0x56
+
+local _0x75=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x75.Size=UDim2.new(0,560,0,34); _0x75.Position=UDim2.new(0.5,-280,0.30,0); _0x75.BackgroundTransparency=1; _0x75.Text="\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69  \xe2\x80\xa2  \x4b\x65\x79 \x53\x79\x73\x74\x65\x6d"; _0x75.TextColor3=Color3.fromRGB(255,255,255); _0x75.Font=Enum.Font.GothamBlack; _0x75.TextSize=20; _0x75.TextXAlignment=Enum.TextXAlignment.Left; _0x75.ZIndex=103; _0x75.Parent=_0x74
+
+local _0x76=Instance.new("\x54\x65\x78\x74\x42\x6f\x78")
+_0x76.Size=UDim2.new(0,560,0,46); _0x76.Position=UDim2.new(0.5,-280,0.38,0); _0x76.BackgroundColor3=Color3.fromRGB(16,17,22); _0x76.BorderSizePixel=0; _0x76.PlaceholderText="\x45\x6e\x74\x65\x72 \x6b\x65\x79..."; _0x76.PlaceholderColor3=Color3.fromRGB(120,126,140); _0x76.Text=""; _0x76.ClearTextOnFocus=false; _0x76.TextColor3=Color3.fromRGB(255,255,255); _0x76.Font=Enum.Font.GothamBold; _0x76.TextSize=14; _0x76.TextXAlignment=Enum.TextXAlignment.Left; _0x76.ZIndex=104; _0x76.Parent=_0x74
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x76).CornerRadius=UDim.new(0,10)
+local _0x77=Instance.new("\x55\x49\x50\x61\x64\x64\x69\x6e\x67"); _0x77.PaddingLeft=UDim.new(0,14); _0x77.PaddingRight=UDim.new(0,14); _0x77.Parent=_0x76
+
+local _0x78=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x78.Size=UDim2.new(0,180,0,44); _0x78.Position=UDim2.new(0.5,100,0.48,0); _0x78.BackgroundColor3=Color3.fromRGB(215,32,32); _0x78.BorderSizePixel=0; _0x78.Text="\x43\x48\x45\x43\x4b \x4b\x45\x59"; _0x78.TextColor3=Color3.fromRGB(255,255,255); _0x78.Font=Enum.Font.GothamBlack; _0x78.TextSize=13; _0x78.AutoButtonColor=false; _0x78.ZIndex=104; _0x78.Parent=_0x74
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x78).CornerRadius=UDim.new(0,10)
+
+local _0x79=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x79.Size=UDim2.new(0,370,0,44); _0x79.Position=UDim2.new(0.5,-280,0.48,0); _0x79.BackgroundTransparency=1; _0x79.Text="\x45\x6e\x74\x65\x72 \x6b\x65\x79 \x74\x6f \x75\x6e\x6c\x6f\x63\x6b \x73\x63\x72\x69\x70\x74 & \x47\x55\x49"; _0x79.TextColor3=Color3.fromRGB(165,172,188); _0x79.Font=Enum.Font.GothamBold; _0x79.TextSize=13; _0x79.TextXAlignment=Enum.TextXAlignment.Left; _0x79.ZIndex=104; _0x79.Parent=_0x74
+
+local _0x80=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x80.Size=UDim2.new(0,60,0,60); _0x80.Position=UDim2.new(1,-84,0.14,0); _0x80.BackgroundColor3=Color3.fromRGB(10,10,12); _0x80.BorderSizePixel=0; _0x80.Text="\x56"; _0x80.TextColor3=Color3.fromRGB(255,38,38); _0x80.Font=Enum.Font.GothamBlack; _0x80.TextSize=29; _0x80.AutoButtonColor=false; _0x80.Visible=false; _0x80.ZIndex=20; _0x80.Parent=_0x55
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x80).CornerRadius=UDim.new(0,14)
+local _0x81=Instance.new("\x55\x49\x53\x74\x72\x6f\x6b\x65"); _0x81.Thickness=2; _0x81.Color=Color3.fromRGB(220,30,30); _0x81.Parent=_0x80
+
+local _0x82=Instance.new("\x46\x72\x61\x6d\x65")
+_0x82.Size=UDim2.new(0,_0x14,0,_0x15); _0x82.Position=UDim2.new(0.5,-_0x14/2,0.06,0); _0x82.BackgroundColor3=Color3.fromRGB(9,10,13); _0x82.BorderSizePixel=0; _0x82.ClipsDescendants=true; _0x82.Visible=false; _0x82.ZIndex=10; _0x82.Parent=_0x55
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x82).CornerRadius=UDim.new(0,18)
+local _0x83=Instance.new("\x55\x49\x53\x74\x72\x6f\x6b\x65"); _0x83.Thickness=2; _0x83.Color=Color3.fromRGB(45,48,58); _0x83.Parent=_0x82
+local _0x84=Instance.new("\x55\x49\x53\x63\x61\x6c\x65"); _0x84.Scale=0.92; _0x84.Parent=_0x82
+
+local _0x85=Instance.new("\x46\x72\x61\x6d\x65")
+_0x85.Size=UDim2.new(1,-28,0,46); _0x85.Position=UDim2.new(0,14,0,12); _0x85.BackgroundColor3=Color3.fromRGB(16,17,22); _0x85.BorderSizePixel=0; _0x85.ZIndex=12; _0x85.Parent=_0x82
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x85).CornerRadius=UDim.new(0,11)
+
+local _0x86=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x86.Size=UDim2.new(0.6,-14,1,0); _0x86.Position=UDim2.new(0,16,0,0); _0x86.BackgroundTransparency=1; _0x86.Text="\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69"; _0x86.TextColor3=Color3.fromRGB(255,255,255); _0x86.Font=Enum.Font.GothamBlack; _0x86.TextSize=15; _0x86.TextXAlignment=Enum.TextXAlignment.Left; _0x86.ZIndex=13; _0x85.Parent=_0x85
+
+local _0x87=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x87.Size=UDim2.new(0,32,0,32); _0x87.Position=UDim2.new(1,-108,0.5,-16); _0x87.BackgroundColor3=Color3.fromRGB(28,16,18); _0x87.BorderSizePixel=0; _0x87.Text="+"; _0x87.TextColor3=Color3.fromRGB(255,65,65); _0x87.Font=Enum.Font.GothamBlack; _0x87.TextSize=17; _0x87.AutoButtonColor=false; _0x87.Visible=false; _0x87.ZIndex=14; _0x87.Parent=_0x85
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x87).CornerRadius=UDim.new(0,8)
+
+local _0x88=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x88.Size=UDim2.new(0,32,0,32); _0x88.Position=UDim2.new(1,-72,0.5,-16); _0x88.BackgroundColor3=Color3.fromRGB(26,28,36); _0x88.BorderSizePixel=0; _0x88.Text="-"; _0x88.TextColor3=Color3.fromRGB(235,238,245); _0x88.Font=Enum.Font.GothamBlack; _0x88.TextSize=18; _0x88.AutoButtonColor=false; _0x88.ZIndex=14; _0x88.Parent=_0x85
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x88).CornerRadius=UDim.new(0,8)
+
+local _0x89=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x89.Size=UDim2.new(0,32,0,32); _0x89.Position=UDim2.new(1,-36,0.5,-16); _0x89.BackgroundColor3=Color3.fromRGB(32,16,18); _0x89.BorderSizePixel=0; _0x89.Text="\x58"; _0x89.TextColor3=Color3.fromRGB(255,55,55); _0x89.Font=Enum.Font.GothamBlack; _0x89.TextSize=13; _0x89.AutoButtonColor=false; _0x89.ZIndex=14; _0x89.Parent=_0x85
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x89).CornerRadius=UDim.new(0,8)
+
+local _0x90=Instance.new("\x46\x72\x61\x6d\x65")
+_0x90.Size=UDim2.new(1,-28,1,-80); _0x90.Position=UDim2.new(0,14,0,66); _0x90.BackgroundColor3=Color3.fromRGB(13,14,18); _0x90.BorderSizePixel=0; _0x90.ClipsDescendants=true; _0x90.ZIndex=12; _0x90.Parent=_0x82
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x90).CornerRadius=UDim.new(0,14)
+
+local _0x91=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+_0x91.Size=UDim2.new(1,-32,0,22); _0x91.Position=UDim2.new(0,16,0,10); _0x91.BackgroundTransparency=1; _0x91.Text="\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69  \xe2\x80\xa2  \x4d\x6f\x64\x65: ".._0x12; _0x91.TextColor3=Color3.fromRGB(245,247,250); _0x91.Font=Enum.Font.GothamBold; _0x91.TextSize=13; _0x91.TextXAlignment=Enum.TextXAlignment.Left; _0x91.ZIndex=13; _0x91.Parent=_0x90
+
+local _0x92=Instance.new("\x46\x72\x61\x6d\x65")
+_0x92.Size=UDim2.new(1,-32,0,34); _0x92.Position=UDim2.new(0,16,0,36); _0x92.BackgroundTransparency=1; _0x92.ZIndex=13; _0x92.Parent=_0x90
+local _0x93=Instance.new("\x55\x49\x4c\x69\x73\x74\x4c\x61\x79\x6f\x75\x74"); _0x93.FillDirection=Enum.FillDirection.Horizontal; _0x93.Padding=UDim.new(0,12); _0x93.Parent=_0x92
+
+local _0x94={}
+for _,_0x95 in ipairs({"\x46\x61\x73\x74","\x50\x72\x65\x63\x69\x73\x69\x6f\x6e","\x43\x72\x65\x61\x74\x69\x76\x65"}) do
+	local _0x96=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+	_0x96.Size=UDim2.new(0,175,1,0); _0x96.BackgroundColor3=Color3.fromRGB(22,24,30); _0x96.BorderSizePixel=0; _0x96.Text=_0x95; _0x96.TextColor3=Color3.fromRGB(225,230,240); _0x96.Font=Enum.Font.GothamBold; _0x96.TextSize=12; _0x96.AutoButtonColor=false; _0x96.ZIndex=14; _0x96.Parent=_0x92
+	Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x96).CornerRadius=UDim.new(0,9)
+	_0x94[_0x95]=_0x96
+end
+
+local _0x97=Instance.new("\x53\x63\x72\x6f\x6c\x6c\x69\x6e\x67\x46\x72\x61\x6d\x65")
+_0x97.Size=UDim2.new(1,-32,1,-132); _0x97.Position=UDim2.new(0,16,0,78); _0x97.BackgroundColor3=Color3.fromRGB(18,20,26); _0x97.BorderSizePixel=0; _0x97.ScrollBarThickness=5; _0x97.ScrollBarImageColor3=Color3.fromRGB(215,32,32); _0x97.CanvasSize=UDim2.new(0,0,0,0); _0x97.ZIndex=13; _0x97.Parent=_0x90
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x97).CornerRadius=UDim.new(0,10)
+local _0x98=Instance.new("\x55\x49\x4c\x69\x73\x74\x4c\x61\x79\x6f\x75\x74"); _0x98.Padding=UDim.new(0,8); _0x98.SortOrder=Enum.SortOrder.LayoutOrder; _0x98.Parent=_0x97
+local _0x99=Instance.new("\x55\x49\x50\x61\x64\x64\x69\x6e\x67"); _0x99.PaddingTop=UDim.new(0,10); _0x99.PaddingBottom=UDim.new(0,10); _0x99.PaddingLeft=UDim.new(0,10); _0x99.PaddingRight=UDim.new(0,14); _0x99.Parent=_0x97
+
+local function _0x100(_0x101,_0x102,_0x103)
+	_0x13+=1
+	local _0x104=Instance.new("\x46\x72\x61\x6d\x65")
+	_0x104.LayoutOrder=_0x13; _0x104.Size=UDim2.new(1,0,0,56); _0x104.BackgroundColor3=_0x103 and Color3.fromRGB(24,16,18) or Color3.fromRGB(26,29,38); _0x104.BorderSizePixel=0; _0x104.ZIndex=14; _0x104.Parent=_0x97
+	Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x104).CornerRadius=UDim.new(0,9)
+	local _0x105=Instance.new("\x54\x65\x78\x74\x4c\x61\x62\x65\x6c")
+	_0x105.Size=UDim2.new(1,-20,1,-12); _0x105.Position=UDim2.new(0,10,0,6); _0x105.BackgroundTransparency=1; _0x105.Text=_0x101..": ".._0x102; _0x105.TextColor3=_0x103 and Color3.fromRGB(255,232,232) or Color3.fromRGB(235,240,250); _0x105.Font=_0x103 and Enum.Font.GothamBold or Enum.Font.Gotham; _0x105.TextSize=13; _0x105.TextWrapped=true; _0x105.TextXAlignment=Enum.TextXAlignment.Left; _0x105.TextYAlignment=Enum.TextYAlignment.Top; _0x105.ZIndex=15; _0x105.Parent=_0x104
+	_0x104.Size=UDim2.new(1,0,0,math.max(36,math.max(1,math.ceil(#_0x105.Text/78))*18+14))
+	task.defer(function()
+		_0x97.CanvasSize=UDim2.new(0,0,0,_0x98.AbsoluteContentSize.Y+20)
+		_0x97.CanvasPosition=Vector2.new(0,math.max(0,_0x97.CanvasSize.Y.Offset-_0x97.AbsoluteWindowSize.Y))
+	end)
+end
+
+local _0x106=Instance.new("\x54\x65\x78\x74\x42\x6f\x78")
+_0x106.Size=UDim2.new(1,-138,0,38); _0x106.Position=UDim2.new(0,16,1,-46); _0x106.BackgroundColor3=Color3.fromRGB(19,21,28); _0x106.BorderSizePixel=0; _0x106.PlaceholderText="\x53\x65\x6e\x64 \x61 \x70\x72\x6f\x6d\x70\x74, \x71\x75\x65\x73\x74\x69\x6f\x6e, \x6f\x72 \x6d\x61\x74\x68..."; _0x106.PlaceholderColor3=Color3.fromRGB(125,132,148); _0x106.Text=""; _0x106.ClearTextOnFocus=false; _0x106.TextColor3=Color3.fromRGB(255,255,255); _0x106.Font=Enum.Font.Gotham; _0x106.TextSize=13; _0x106.TextXAlignment=Enum.TextXAlignment.Left; _0x106.ZIndex=14; _0x106.Parent=_0x90
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x106).CornerRadius=UDim.new(0,9)
+local _0x107=Instance.new("\x55\x49\x50\x61\x64\x64\x69\x6e\x67"); _0x107.PaddingLeft=UDim.new(0,12); _0x107.PaddingRight=UDim.new(0,12); _0x107.Parent=_0x106
+
+local _0x108=Instance.new("\x54\x65\x78\x74\x42\x75\x74\x74\x6f\x6e")
+_0x108.Size=UDim2.new(0,112,0,38); _0x108.Position=UDim2.new(1,-128,1,-46); _0x108.BackgroundColor3=Color3.fromRGB(215,32,32); _0x108.BorderSizePixel=0; _0x108.Text="\x53\x45\x4e\x44"; _0x108.TextColor3=Color3.fromRGB(255,255,255); _0x108.Font=Enum.Font.GothamBlack; _0x108.TextSize=12; _0x108.AutoButtonColor=false; _0x108.ZIndex=14; _0x108.Parent=_0x90
+Instance.new("\x55\x49\x43\x6f\x72\x6e\x65\x72",_0x108).CornerRadius=UDim.new(0,9)
+
+local _0x109=false
+local function _0x110()
+	if not _0x10 or _0x109 then return end
+	local _0x111=_0x106.Text
+	if _0x111:match("^%s*$") then return end
+	_0x109=true; _0x106.Text=""
+	_0x100("\x59\x6f\x75",_0x111,false)
+	local _0x112=_0x39(_0x111,_0x12)
+	task.wait(0.18)
+	_0x100("\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69",_0x112,true)
+	_0x109=false
+end
+
+_0x108.MouseButton1Click:Connect(_0x110)
+_0x106.FocusLost:Connect(function(_0x113) if _0x113 then _0x110() end end)
+
+local function _0x114()
+	for _0x115,_0x116 in pairs(_0x94) do
+		local _0x117=(_0x115==_0x12)
+		_0x02:Create(_0x116,TweenInfo.new(0.1,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
+			BackgroundColor3=_0x117 and Color3.fromRGB(215,32,32) or Color3.fromRGB(22,24,30),
+			TextColor3=_0x117 and Color3.fromRGB(255,255,255) or Color3.fromRGB(190,195,208)
+		}):Play()
+	end
+	_0x91.Text="\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69  \xe2\x80\xa2  \x4d\x6f\x64\x65: ".._0x12
+end
+
+for _0x115,_0x116 in pairs(_0x94) do
+	_0x116.MouseButton1Click:Connect(function() if _0x10 then _0x12=_0x115; _0x114() end end)
+end
+
+local function _0x118()
+	if not _0x10 or _0x09 then return end
+	_0x09=true; _0x07=true; _0x08=false; _0x87.Visible=false; _0x90.Visible=true
+	_0x82.Size=UDim2.new(0,_0x14,0,_0x15); _0x82.Visible=true; _0x84.Scale=0.92
+	local _0x119=_0x02:Create(_0x84,TweenInfo.new(0.14,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1})
+	_0x119:Play(); _0x119.Completed:Wait(); _0x09=false
+end
+
+local function _0x120()
+	if _0x09 or not _0x07 or _0x08 then return end
+	_0x09=true; _0x08=true; _0x90.Visible=false; _0x87.Visible=true
+	local _0x121=_0x02:Create(_0x82,TweenInfo.new(0.12,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Size=UDim2.new(0,_0x14,0,_0x16)})
+	_0x121:Play(); _0x121.Completed:Wait(); _0x09=false
+end
+
+local function _0x122()
+	if _0x09 or not _0x07 or not _0x08 then return end
+	_0x09=true; _0x08=false; _0x87.Visible=false
+	local _0x123=_0x02:Create(_0x82,TweenInfo.new(0.13,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Size=UDim2.new(0,_0x14,0,_0x15)})
+	_0x123:Play(); _0x123.Completed:Wait(); _0x90.Visible=true; _0x09=false
+end
+
+local function _0x124()
+	if _0x09 then return end
+	_0x09=true; _0x07=false; _0x08=false; _0x87.Visible=false
+	local _0x125=_0x02:Create(_0x84,TweenInfo.new(0.11,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{Scale=0.92})
+	_0x125:Play(); _0x125.Completed:Wait()
+	_0x82.Visible=false; _0x90.Visible=true; _0x82.Size=UDim2.new(0,_0x14,0,_0x15); _0x09=false
+end
+
+_0x45(_0x80,function() if _0x07 then _0x124() else _0x118() end end)
+_0x45(_0x82,nil)
+_0x88.MouseButton1Click:Connect(_0x120)
+_0x87.MouseButton1Click:Connect(_0x122)
+_0x89.MouseButton1Click:Connect(_0x124)
+
+local function _0x126()
+	if _0x05:FindFirstChild("\x56\x65\x6c\x6f\x63\x69\x74\x79\x41\x49\x5f\x55\x6e\x6c\x6f\x63\x6b\x65\x64\x53\x63\x72\x69\x70\x74") then
+		_0x05:FindFirstChild("\x56\x65\x6c\x6f\x63\x69\x74\x79\x41\x49\x5f\x55\x6e\x6c\x6f\x63\x6b\x65\x64\x53\x63\x72\x69\x70\x74"):Destroy()
+	end
+	local _0x127=Instance.new("\x53\x74\x72\x69\x6e\x67\x56\x61\x6c\x75\x65")
+	_0x127.Name="\x56\x65\x6c\x6f\x63\x69\x74\x79\x41\x49\x5f\x55\x6e\x6c\x6f\x63\x6b\x65\x64\x53\x63\x72\x69\x70\x74"
+	_0x127.Value="\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69 \x75\x6e\x6c\x6f\x63\x6b\x65\x64"
+	_0x127.Parent=_0x05
+end
+
+local _0x128=false
+_0x70.MouseButton1Click:Connect(function()
+	if not _0x71 or _0x128 then return end
+	_0x128=true; _0x66.Visible=false
+	task.spawn(function()
+		_0x60()
+		_0x67.Text="\x4f\x77\x6e\x65\x72: \x53\x68\x6f\x7a\x61\x6b\x32\x39\x30\x32"; _0x68.Text="\x44\x65\x76\x65\x6c\x6f\x70\x65\x72:\x53\x70\x69\x63\x79"; _0x69.Visible=false; _0x70.Visible=false
+		_0x66.Visible=true; task.wait(1.0); _0x66.Visible=false
+		_0x74.Visible=true; _0x76:CaptureFocus(); _0x128=false
+	end)
+end)
+
+local function _0x129()
+	if _0x11 or _0x10 then return end
+	_0x11=true; _0x79.Text="\x63\x68\x65\x63\x6b\x69\x6e\x67 \x6b\x65\x79..."; _0x79.TextColor3=Color3.fromRGB(240,200,70); task.wait(0.65)
+	if _0x76.Text==_0x06 then
+		_0x79.Text="\x76\x61\x6c\x69\x64 \x6b\x65\x79"; _0x79.TextColor3=Color3.fromRGB(70,235,120); _0x10=true; _0x126(); task.wait(0.45)
+		local _0x130=_0x02:Create(_0x56,TweenInfo.new(0.25,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundTransparency=1})
+		_0x74.Visible=false; _0x130:Play(); _0x130.Completed:Wait(); _0x56.Visible=false
+		_0x80.Visible=true; _0x118()
+		_0x100("\x76\x65\x6c\x6f\x63\x69\x74\x79.\x61\x69","\x53\x63\x72\x69\x70\x74 \x75\x6e\x6c\x6f\x63\x6b\x65\x64 \x61\x6e\x64 \x6c\x6f\x61\x64\x65\x64.",true)
+	else
+		_0x79.Text="\x69\x6e\x76\x61\x6c\x69\x64 \x6b\x65\x79 \x70\x6c\x65\x61\x73\x65 \x74\x72\x79 \x61\x67\x61\x69\x6e"; _0x79.TextColor3=Color3.fromRGB(255,70,70)
+	end
+	_0x11=false
+end
+
+_0x78.MouseButton1Click:Connect(_0x129)
+_0x114()
+
+task.spawn(function()
+	_0x60()
+	_0x66.Visible=true
+	_0x72()
+end)
